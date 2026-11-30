@@ -1,0 +1,12 @@
+diff --git a/src/Entity/Profile.php b/src/Entity/Profile.php
+index 7e76c1b5da5fc16c85516e86b5307be17870775a..956421682b93ca6f756eafd9ff7ab2152c8ddef4 100644
+--- a/src/Entity/Profile.php
++++ b/src/Entity/Profile.php
+@@ -53,7 +53,6 @@ use Drupal\encrypt\EncryptServiceInterface;
+  *     "encryption_profile"
+  *   },
+  *   links = {
+- *     "canonical" = "/admin/config/services/aws/profile/{aws_profile}",
+  *     "add-form" = "/admin/config/services/aws/add-profile",
+  *     "edit-form" = "/admin/config/services/aws/profile/{aws_profile}/edit",
+  *     "delete-form" = "/admin/config/services/aws/profile/{aws_profile}/delete",

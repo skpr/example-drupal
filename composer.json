@@ -65,8 +65,6 @@
         "web-root": "app/"
       }
     },
-    "enable-patching": true,
-    "patches-file": "composer.patches.json",
     "installer-paths": {
       "app/core": [
         "type:drupal-core"
@@ -95,6 +93,9 @@
       "app/themes/custom/{$name}": [
         "type:drupal-custom-theme"
       ]
+    },
+    "composer-patches": {
+      "patches-file": "composer.patches.json"
     }
   }
 }
