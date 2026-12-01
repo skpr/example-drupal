@@ -55,3 +55,16 @@ $settings['config_sync_directory'] = DRUPAL_ROOT . '/../config-export';
 $settings['deployment_identifier'] = getenv('SKPR_VERSION') ?? \Drupal::VERSION;
 
 $config['cloudfront_purger.settings']['distribution_id'] = $skpr->get('cloudfront.distribution.id', '');
+
+foreach ([
+  'chat',
+  'chat_with_complex_json',
+  'chat_with_structured_response',
+  'chat_with_tools',
+  'chat_with_image_vision',
+] as $operation_type) {
+  $config['ai.settings']['default_providers'][$operation_type] = [
+    'provider_id' => 'bedrock',
+    'model_id' => $skpr->get('bedrock.default.arn', ''),
+  ];
+}
