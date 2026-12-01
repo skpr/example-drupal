@@ -65,6 +65,6 @@ foreach ([
 ] as $operation_type) {
   $config['ai.settings']['default_providers'][$operation_type] = [
     'provider_id' => 'bedrock',
-    'model_id' => $skpr->get('bedrock.default.arn', '');,
+    'model_id' => $skpr->get('bedrock.default.arn', ''),
   ];
 }
