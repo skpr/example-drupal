@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup skpr
         uses: skpr/setup-action@v1
@@ -31,7 +31,7 @@ jobs:
         run: skpr package sast --no-push
 
       - name: 🔍 Trivy scan (fpm)
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: localhost/skpr/drupal:sast-fpm
           format: sarif
@@ -45,7 +45,7 @@ jobs:
           category: trvy-fpm
 
       - name: 🔍 Trivy scan (cli)
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: localhost/skpr/drupal:sast-cli
           format: sarif
@@ -59,7 +59,7 @@ jobs:
           category: trvy-cli
 
       - name: 🔍 Trivy scan (nginx)
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: localhost/skpr/drupal:sast-nginx
           format: sarif
