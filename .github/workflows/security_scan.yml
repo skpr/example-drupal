@@ -37,6 +37,7 @@ jobs:
           format: sarif
           output: sast-fpm.sarif
           exit-code: "0"
+          skip-dirs: /data/app/core/modules/package_manager/tests/fixtures
 
       - name: ⬆️ Upload Trivy SARIF to Code Scanning
         uses: github/codeql-action/upload-sarif@v4
@@ -51,11 +52,12 @@ jobs:
           format: sarif
           output: sast-cli.sarif
           exit-code: "0"
+          skip-dirs: /data/app/core/modules/package_manager/tests/fixtures
 
       - name: ⬆️ Upload Trivy SARIF to Code Scanning
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: sast-fpm.sarif
+          sarif_file: sast-cli.sarif
           category: trvy-cli
 
       - name: 🔍 Trivy scan (nginx)
@@ -65,6 +67,7 @@ jobs:
           format: sarif
           output: sast-nginx.sarif
           exit-code: "0"
+          skip-dirs: /data/app/core/modules/package_manager/tests/fixtures
 
       - name: ⬆️ Upload Trivy SARIF to Code Scanning
         uses: github/codeql-action/upload-sarif@v4
